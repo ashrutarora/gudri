@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gudri: design a quilt and get its cutting plan</title>
+<meta name="description" content="Free quilt design in your browser. Choose or draw blocks, colour them with your own fabrics, and get the fabric amounts, cutting list and full-size templates.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1><span lang="hi">गुदड़ी</span> Gudri</h1>
+  <input id="name" aria-label="Quilt name" maxlength="60" autocomplete="off">
+  <nav role="tablist" aria-label="Views"><button role="tab" id="tab-quilt" aria-controls="v-quilt">Quilt</button><button role="tab" id="tab-block" aria-controls="v-block">Block</button><button role="tab" id="tab-cut" aria-controls="v-cut">Cutting</button></nav>
+  <div class="acts"><button id="undo" class="plain">Undo</button><button id="redo" class="plain">Redo</button><button id="files" class="btn" aria-haspopup="menu" popovertarget="menu">File</button><button id="print" class="btn main">Print pattern</button></div>
+  <div id="menu" popover role="menu"><button role="menuitem" data-do="new">New quilt</button><button role="menuitem" data-do="open">Open a file</button><button role="menuitem" data-do="save">Save a file</button><button role="menuitem" data-do="link">Copy a link</button><button role="menuitem" data-do="picture">Save as a picture</button></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</header>
+
+<main id="v-quilt" role="tabpanel" aria-labelledby="tab-quilt">
+  <section class="stage">
+    <div id="tools" class="seg" role="radiogroup" aria-label="What a click does"><label><input type="radio" name="tool" value="place" checked><span>Place block</span></label><label><input type="radio" name="tool" value="turn"><span>Turn block</span></label><label><input type="radio" name="tool" value="paint"><span>Colour a piece</span></label></div>
+    <div id="wall"><canvas id="quilt" tabindex="0" role="application" aria-label="Your quilt. Arrow keys move between blocks and Enter acts on one."></canvas></div>
+    <p id="facts" role="status"></p>
+  </section>
+  <aside>
+    <section><div class="head"><h2>Blocks</h2><button class="plain" id="more">Add from library</button></div><div id="mine" class="blocks"></div><div class="row"><button class="btn" id="fill">Fill quilt</button><button class="btn" id="alternate">Alternate two</button></div></section>
+    <section><h2>Turning</h2><div class="row wrap" id="turns"><button class="btn" data-turn="none">All upright</button><button class="btn" data-turn="every">Every other</button><button class="btn" data-turn="wheel">Pinwheel</button><button class="btn" data-turn="barn">Barn raising</button><button class="btn" data-turn="any">Shuffle</button></div></section>
+    <section><div class="head"><h2>Fabrics</h2><button class="plain" id="add-fabric">Add fabric</button></div><div id="fabrics"></div></section>
+    <section><h2>Size</h2><div class="grid" id="size"></div></section>
+    <section id="between"></section>
+    <section><div class="head"><h2>Borders</h2><button class="plain" id="add-border">Add border</button></div><div id="borders"></div></section>
+  </aside>
+</main>
+
+<main id="v-block" role="tabpanel" aria-labelledby="tab-block" hidden>
+  <section class="stage">
+    <div class="bar"><div class="seg" role="radiogroup" aria-label="Drawing tool"><label><input type="radio" name="pen" value="line" checked><span>Draw line</span></label><label><input type="radio" name="pen" value="rub"><span>Rub out line</span></label><label><input type="radio" name="pen" value="paint"><span>Colour</span></label></div><label class="tick"><input type="checkbox" id="corners"> Repeat in all four corners</label></div>
+    <div id="board"></div>
+    <p id="advice" role="status"></p>
+  </section>
+  <aside>
+    <section><h2>This block</h2><div id="block-info"></div></section>
+    <section><h2>Colour with</h2><div id="palette"></div></section>
+    <section><h2>Your blocks</h2><div id="mine2" class="blocks"></div><div class="row"><button class="btn" id="blank">Draw a new block</button><button class="btn" id="more2">Add from library</button></div></section>
+  </aside>
+</main>
+
+<main id="v-cut" role="tabpanel" aria-labelledby="tab-cut" hidden><div id="cut"></div></main>
+</div>
+
+<dialog id="library" aria-labelledby="lib-title"><div class="head"><h2 id="lib-title">Block library</h2><button class="btn" id="lib-close">Close</button></div><p>Traditional blocks. They arrive in your fabrics, and you can change every line.</p><div id="lib" class="blocks big"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="paper" aria-hidden="true"></div>
+</body>
+</html>

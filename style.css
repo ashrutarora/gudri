@@ -1,0 +1,89 @@
+@font-face { font-family: 'Anek Latin'; src: url(fonts/AnekLatin.woff2) format('woff2'); font-weight: 400 700; font-display: swap }
+/* Cloth is judged against a plain grey wall, so the only strong colours on the page are the quilt's own and the indigo of the controls. */
+:root { --wall: #d5d9de; --panel: #f4f5f7; --lift: #fff; --ink: #1b2133; --soft: #525a6e; --line: #c4c9d2; --dye: #27386b; --dye-2: #1b2950; --tint: #dfe4f1; --bad: #a12b20; --r: 7px }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { height: 100%; -webkit-text-size-adjust: 100%; accent-color: var(--dye); scrollbar-color: #a4abb8 transparent }
+body { height: 100%; font: 400 16px/1.4 'Anek Latin', system-ui, sans-serif; color: var(--ink); background: var(--panel); font-variant-numeric: tabular-nums }
+::selection { background: var(--dye); color: #fff }
+:focus-visible { outline: 2px solid var(--dye); outline-offset: 2px }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer }
+h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap }
+h1 span { color: var(--dye); font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; font-weight: 600 }
+h2 { font-size: 1.05rem; font-weight: 650 }
+#app { height: 100%; display: grid; grid-template-rows: auto 1fr }
+header { display: flex; align-items: center; gap: 10px 18px; padding: 10px 18px; background: var(--lift); border-bottom: 1px solid var(--line) }
+#name { width: 190px; border: 1px solid transparent; border-radius: var(--r); padding: 6px 8px; background: none; text-overflow: ellipsis }
+#name:hover { border-color: var(--line) } #name:focus { background: var(--lift); border-color: var(--dye) }
+nav { display: flex; gap: 2px; margin: 0 auto }
+nav button { border: 0; background: none; padding: 8px 16px; border-radius: var(--r); font-weight: 600; color: var(--soft) }
+nav button:hover { background: var(--panel) } nav button[aria-selected=true] { background: var(--tint); color: var(--dye) }
+.acts { display: flex; gap: 8px; align-items: center }
+.btn, .plain { min-height: 38px; border-radius: var(--r); padding: 6px 14px; font-weight: 550; white-space: nowrap; transition: background .15s, border-color .15s }
+.btn { border: 1px solid var(--line); background: var(--lift) } .btn:hover { border-color: var(--dye) } .btn:active { background: var(--tint) }
+.btn.main { background: var(--dye); border-color: var(--dye); color: #fff } .btn.main:hover { background: var(--dye-2) }
+.plain { border: 0; background: none; color: var(--dye); padding: 6px 8px } .plain:hover { background: var(--tint) }
+button:disabled { opacity: .45; cursor: default; pointer-events: none }
+#menu { position: fixed; inset: 58px 18px auto auto; border: 1px solid var(--line); border-radius: 10px; padding: 6px; background: var(--lift); color: var(--ink); box-shadow: 0 10px 28px rgb(27 33 51 / .18); width: 200px }
+#menu button { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 9px 12px; border-radius: 6px } #menu button:hover, #menu button:focus-visible { background: var(--tint) }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; min-height: 0 }
+.stage { background: var(--wall); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 16px; gap: 12px; min-height: 0; min-width: 0 }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center }
+.seg { display: inline-flex; justify-self: start; background: var(--panel); border-radius: 9px; padding: 3px }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px } .seg label { position: relative } .seg span { display: block; padding: 7px 14px; border-radius: 6px; font-weight: 550; cursor: pointer; white-space: nowrap }
+.seg span:hover { background: var(--tint) } .seg input:checked + span { background: var(--dye); color: #fff } .seg input:focus-visible + span { outline: 2px solid var(--dye); outline-offset: 2px }
+.tick { display: inline-flex; gap: 8px; align-items: center; min-height: 38px; cursor: pointer } input[type=checkbox] { width: 18px; height: 18px }
+#wall { min-height: 0; display: grid; place-items: center }
+#quilt { display: block; box-shadow: 0 2px 4px rgb(27 33 51 / .2), 0 14px 34px rgb(27 33 51 / .22); cursor: pointer; touch-action: manipulation }
+#facts, #advice { color: #3b4356; min-height: 1.4em } #facts b, #advice b { color: var(--ink) }
+aside { overflow-y: auto; padding: 4px 18px 28px; border-left: 1px solid var(--line) }
+aside section { padding: 16px 0; border-bottom: 1px solid var(--line) } aside section:last-child { border: 0 }
+aside h2 { margin-bottom: 10px } .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px } .head h2 { margin: 0 }
+.row { display: flex; gap: 8px; margin-top: 10px } .row .btn { flex: 1 } .wrap { flex-wrap: wrap; margin-top: 0 } .wrap .btn { flex: 1 0 30% }
+.blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 10px }
+.blocks button { border: 0; background: none; padding: 5px; border-radius: 8px; display: grid; gap: 4px; font-size: .82rem; line-height: 1.15; text-align: center; align-content: start; overflow-wrap: anywhere }
+.blocks button:hover { background: var(--tint) } .blocks button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--dye); background: var(--tint) }
+.blocks svg { width: 100%; aspect-ratio: 1; display: block }
+.big { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 14px } .big button { font-size: .95rem; padding: 8px }
+.fab { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 8px; align-items: center; padding: 4px; border-radius: 8px } .fab.on { background: var(--tint); box-shadow: inset 0 0 0 2px var(--dye) }
+.sw { width: 40px; height: 40px; border-radius: 6px; border: 1px solid rgb(27 33 51 / .25); padding: 0; background-size: cover }
+.fab input[type=text] { min-width: 0; border: 1px solid transparent; background: none; padding: 7px 6px; border-radius: 6px } .fab input[type=text]:hover { border-color: var(--line) } .fab input[type=text]:focus { background: var(--lift) }
+.edit { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 4px } .edit label { display: flex; gap: 6px; align-items: center }
+input[type=color] { width: 44px; height: 36px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--lift) }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .grid .full { grid-column: 1 / -1 }
+.field { display: grid; gap: 4px; font-size: .95rem; color: var(--soft) } .field input, .field select, .num { width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: var(--r); background: var(--lift); padding: 6px 10px; color: var(--ink); font-size: 1rem }
+.field input:hover, .field select:hover { border-color: var(--soft) } #between .field, #between h2 { margin-bottom: 10px } #between .grid .field { margin: 0 }
+.border { display: grid; grid-template-columns: 84px 1fr auto; gap: 8px; align-items: end; margin-bottom: 10px }
+.note { color: var(--soft); font-size: .95rem } .note button { border: 0; background: none; color: var(--dye); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px } #size .note { grid-column: 1 / -1 }
+.sws { display: flex; flex-wrap: wrap; gap: 8px } .sws .sw[aria-pressed=true] { outline: 3px solid var(--dye); outline-offset: 2px }
+#board { min-height: 0; display: grid; place-items: center } #board svg { max-width: 100%; max-height: 100%; width: min(100%, 74vh); aspect-ratio: 1; overflow: visible; touch-action: none; cursor: crosshair; display: block }
+#board .dot { fill: #1b2133; stroke: #fff } #board .hot { fill: none; stroke: var(--bad) }
+dialog { margin: auto; border: 0; border-radius: 14px; padding: 20px; width: min(860px, calc(100vw - 24px)); max-height: 86vh; background: var(--lift); color: var(--ink); box-shadow: 0 24px 60px rgb(27 33 51 / .35) } dialog::backdrop { background: rgb(27 33 51 / .45) } dialog p { color: var(--soft); margin-bottom: 14px }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 9px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s cubic-bezier(.2, .8, .2, 1); max-width: calc(100vw - 32px) } #toast.on { opacity: 1; transform: translate(-50%, 0) }
+/* Cutting */
+#v-cut { display: block; overflow-y: auto; background: var(--lift) } #cut { max-width: 1040px; margin: 0 auto; padding: 26px 24px 60px }
+#cut h2 { font-size: 1.4rem; margin: 34px 0 6px } #cut h2:first-child { margin-top: 0 } #cut h3 { font-size: 1.12rem; font-weight: 650 }
+.lead { max-width: 68ch; color: var(--soft); margin-bottom: 14px }
+.opts { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 4px } .opts .field { width: 150px }
+table { border-collapse: collapse; width: 100% } th { text-align: left; font-weight: 550; color: var(--soft); font-size: .95rem } th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: middle } td .sw { display: inline-block; width: 28px; height: 28px; vertical-align: middle; margin-right: 10px } .r { text-align: right; white-space: nowrap } td b { font-weight: 650; font-size: 1.1rem } .num { width: 92px } .short { color: var(--bad); font-weight: 600 } .ok { color: #2c6337; font-weight: 600 }
+.cloth { margin-top: 26px } .cloth h3 { display: flex; gap: 10px; align-items: center; margin-bottom: 6px } .cloth h3 .sw { width: 28px; height: 28px }
+.cloth ol { padding-left: 1.4em; display: grid; gap: 7px; max-width: 78ch } .cloth ol ul { padding-left: 1.1em; color: #39415a } .cloth svg { width: 100%; height: auto; margin-top: 12px; display: block }
+.temps { display: flex; flex-wrap: wrap; gap: 22px; align-items: end } .temps figure { display: grid; gap: 6px } .temps figcaption { font-size: .95rem; color: var(--soft); max-width: 190px } .temps svg { display: block }
+.err { color: var(--bad); font-weight: 550 }
+#paper { display: none }
+@media screen and (max-width: 900px) {
+  body, #app { height: auto; min-height: 100% } #app { display: block }
+  header { flex-wrap: wrap; padding: 10px 14px; gap: 8px } header h1 { flex: 1 } #name { order: 5; width: 100%; border-color: var(--line); background: var(--panel) } nav { order: 4; width: 100%; background: var(--panel); border-radius: 9px; padding: 3px } nav button { flex: 1; padding: 9px 4px }
+  .acts { gap: 4px } .acts .btn { padding: 6px 11px } #print { font-size: 0 } #print::after { content: 'Print'; font-size: 1rem }
+  main { display: block } .stage { position: sticky; top: 0; z-index: 2; padding: 10px 12px; gap: 8px; box-shadow: 0 6px 14px rgb(27 33 51 / .14) } #wall { height: 40vh } #v-block .stage { position: static } #board svg { width: min(100%, 60vh) }
+  aside { border: 0; overflow: visible; padding: 0 14px 40px } .seg { justify-self: stretch } .seg label { flex: 1; text-align: center } .seg span { padding: 8px 6px } .btn, .plain, .sw { min-height: 42px }
+  #menu { inset: 56px 12px auto auto } #cut { padding: 18px 14px 50px } th, td { padding-right: 8px } .hide { display: none } .num { width: 76px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+/* On paper */
+@page { margin: 12mm }
+@media print {
+  body, html { height: auto; background: #fff } #app, #toast, dialog { display: none !important } #paper { display: block; font-size: 10.5pt; color: #000 } #paper * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  #paper h1 { font-size: 22pt } #paper h2 { font-size: 15pt; margin: 14pt 0 5pt } #paper h3 { font-size: 11.5pt } #paper .page { break-before: page } #paper .cloth { break-inside: avoid; margin-top: 12pt } #paper .cloth svg { max-height: 100mm } #paper img { display: block; max-width: 100%; max-height: 135mm; margin: 6pt 0 } #paper td, #paper th { padding: 4pt 8pt 4pt 0 } #paper td b { font-size: 11pt } #paper .bl { display: flex; flex-wrap: wrap; gap: 10mm } #paper .bl figure { break-inside: avoid; width: 70mm } #paper .bl svg { width: 70mm; height: 70mm } #paper .temps { display: block } #paper .temps figure { display: inline-grid; break-inside: avoid; margin: 0 6mm 5mm 0; vertical-align: top } #paper .temps figcaption, #paper .lead, #paper th { color: #333 }
+}
